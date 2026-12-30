@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Angular Knowledge configuration",
+  "type": "object",
+  "required": ["schema_version","fingerprint","project","conventions","state","data","forms","ui","localization","workflow","quality","constraints"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 2 },
+    "fingerprint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["hash","generated_at","pack_version"],
+      "properties": {
+        "hash": { "type": "string", "minLength": 1 },
+        "generated_at": { "type": "string", "pattern": "^(detect|\\d{4}-\\d{2}-\\d{2}.*)$" },
+        "pack_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "project": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "angular_version": { "type": "string", "pattern": "^(detect|\\d+(\\.\\d+){0,2})$" },
+        "typescript_version": { "type": "string", "pattern": "^(detect|\\d+(\\.\\d+){0,2})$" },
+        "package_manager": { "enum": ["npm","yarn","pnpm","bun","detect"] },
+        "rendering": { "enum": ["csr","ssr","hybrid","detect"] },
+        "architecture": { "enum": ["feature-based","domain-based","existing","detect"] }
+      }
+    },
+    "conventions": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "standalone": { "enum": [true,false,"mixed","detect"] },
+        "strict_typescript": { "enum": [true,false,"detect"] },
+        "naming": { "type": "string" },
+        "styles": { "enum": ["scss","css","tailwind","mixed","detect"] },
+        "component_suffix": { "type": "string" }
+      }
+    },
+    "state": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "local_ui": { "enum": ["signals","rxjs","component-fields","mixed","detect"] },
+        "shared": { "enum": ["signals-service","facade","ngrx","ngxs","akita","custom","none","detect"] },
+        "async": { "const": "rxjs" },
+        "subscription_hygiene": { "enum": ["takeUntilDestroyed","async-pipe","manual","mixed","detect"] }
+      }
+    },
+    "data": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "http_client": { "type": "string" },
+        "api_pattern": { "enum": ["service","facade","repository","mixed","detect"] },
+        "error_handling": { "enum": ["interceptor","per-call","mixed","detect"] },
+        "models_location": { "type": "string" }
+      }
+    },
+    "forms": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "strategy": { "enum": ["reactive","template-driven","mixed","detect"] },
+        "validation": { "type": "string" }
+      }
+    },
+    "ui": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "component_library": { "enum": ["primeng","material","other","none","mixed","detect"] },
+        "component_library_version": { "type": "string" },
+        "css_framework": { "enum": ["tailwind","bootstrap","none","other","detect"] },
+        "icon_library": { "type": "string" },
+        "design_tokens": { "type": "string" },
+        "responsive_strategy": { "type": "string" }
+      }
+    },
+    "localization": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "library": { "enum": ["ngx-translate","transloco","angular-localize","none","other","detect"] },
+        "languages": { "anyOf": [{ "type": "array", "items": { "type": "string" } }, { "const": "detect" }] },
+        "default_language": { "type": "string" },
+        "rtl_languages": { "anyOf": [{ "type": "array", "items": { "type": "string" } }, { "const": "detect" }] }
+      }
+    },
+    "workflow": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "tracker": { "enum": ["jira","github-issues","other","none","detect"] },
+        "vcs_host": { "enum": ["github","bitbucket","gitlab","other","detect"] },
+        "design_source": { "enum": ["figma","adobe-xd","html","other","none","detect"] },
+        "ci": { "enum": ["github-actions","bitbucket-pipelines","other","none","detect"] }
+      }
+    },
+    "quality": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "unit_tests": { "enum": ["vitest","karma-jasmine","jest","none","detect"] },
+        "e2e_tests": { "enum": ["playwright","cypress","none","other","detect"] },
+        "lint": { "enum": ["angular-eslint","eslint","none","detect"] },
+        "formatting": { "enum": ["prettier","other","none","detect"] },
+        "accessibility_checks": { "type": "string" },
+        "visual_verification": { "enum": ["optional","required","none"] }
+      }
+    },
+    "constraints": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "preserve_existing_architecture": { "type": "boolean" },
+        "avoid_unapproved_dependencies": { "type": "boolean" },
+        "avoid_unrelated_refactors": { "type": "boolean" },
+        "banned": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    }
+  }
+}
